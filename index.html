@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0f14">
+<meta name="theme-color" content="#1E2A3B">
 <meta name="description" content="XoriguerAPPplans: el teu pla d'entrenament de Xoriguer al mòbil.">
 <title>XoriguerAPPplans</title>
 <link rel="manifest" href="manifest.json">
@@ -13,12 +13,12 @@
 @font-face { font-family: "Montserrat"; font-weight: 600; src: url("fonts/Montserrat-SemiBold.ttf") format("truetype"); font-display: swap; }
 @font-face { font-family: "Montserrat"; font-weight: 800; src: url("fonts/Montserrat-ExtraBold.ttf") format("truetype"); font-display: swap; }
 :root {
-  --taronja: #ff8a00; --negre: #0b0f14; --fons2: #141a22; --fons3: #1c2430; --vora: #2a3442;
-  --text: #f2f4f7; --suau: #9aa6b5; --verd: #2ecc71; --groc: #f5c518; --vermell: #ff5a52; --blau: #4ea1ff;
+  --taronja: #ff8a00; --negre: #1E2A3B; --fons2: #27354A; --fons3: #31405A; --vora: #41506A;
+  --text: #f2f4f7; --suau: #B9B2A5; --verd: #2ecc71; --groc: #f5c518; --vermell: #ff5a52; --blau: #4ea1ff;
   --r: 14px;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--negre); color: var(--text); }
+html, body { margin: 0; background: linear-gradient(180deg,#24344A 0%,#1A2533 100%) fixed, var(--negre); color: var(--text); }
 body { font-family: "Segoe UI", "Segoe UI Variable", Roboto, system-ui, sans-serif; font-weight: 400; font-size: 15px; line-height: 1.45;
        padding-bottom: calc(72px + env(safe-area-inset-bottom)); -webkit-tap-highlight-color: transparent; }
 h1, h2, h3 { font-weight: 800; margin: 0; }
@@ -27,7 +27,7 @@ a { color: var(--taronja); }
 button, input, select, textarea { font: inherit; color: inherit; }
 
 header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px;
-         padding: calc(10px + env(safe-area-inset-top)) 16px 10px; background: rgba(11,15,20,.94);
+         padding: calc(10px + env(safe-area-inset-top)) 16px 10px; background: rgba(26,37,51,.95);
          backdrop-filter: blur(8px); border-bottom: 1px solid var(--vora); }
 header img { width: 34px; height: 34px; border-radius: 8px; }
 header .marca { font-weight: 800; font-size: 17px; letter-spacing: .2px; }
@@ -111,7 +111,7 @@ details summary { cursor: pointer; color: var(--taronja); margin-top: 12px; }
 input[type=range] { padding: 0; accent-color: var(--taronja); background: none; border: 0; }
 .valoracio { margin-top: 14px; padding: 10px 12px; border-radius: 12px; background: var(--fons3); }
 
-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: flex; background: rgba(20,26,34,.97);
+nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: flex; background: rgba(26,37,51,.97);
       border-top: 1px solid var(--vora); padding-bottom: env(safe-area-inset-bottom); }
 nav button { flex: 1; background: none; border: 0; padding: 8px 0 10px; color: var(--suau); font-size: 12px; font-weight: 800;
              display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
