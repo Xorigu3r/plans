@@ -1,77 +1,288 @@
 /* XoriguerAPPplans · l'app (pantalles). El càlcul el fa el nucli de Xoriguer, al motor (nucli.js). */
 "use strict";
 
-const VERSIO_APP = "1.0.1";
+const VERSIO_APP = "1.1.0";
 
-// ── Textos de l'app (els del pla venen ja traduïts del nucli) ─────────────────
-const TEXTOS = {
-  es: {
-    "Avui": "Hoy", "Setmana": "Semana", "Perfil": "Perfil", "Més": "Más",
-    "Preparant el motor de Xoriguer…": "Preparando el motor de Xoriguer…",
-    "La primera vegada triga una mica: després funciona sense cobertura.": "La primera vez tarda un poco: después funciona sin cobertura.",
-    "Generant el pla…": "Generando el plan…", "Motor a punt": "Motor listo", "Error": "Error", "Carregant": "Cargando",
-    "Avui no toca res: descans.": "Hoy no toca nada: descanso.", "Propera sessió": "Próxima sesión",
-    "Com t'has llevat?": "¿Cómo te has levantado?", "Control matinal": "Control matinal",
-    "Encara no l'has fet. Són 20 segons i el pla s'ajusta a com et trobes.": "Aún no lo has hecho. Son 20 segundos y el plan se ajusta a cómo te encuentras.",
-    "Fer el control matinal": "Hacer el control matinal", "Tornar-lo a fer": "Volver a hacerlo",
-    "Pulsacions en repòs (opcional)": "Pulsaciones en reposo (opcional)", "Son": "Sueño", "Cames": "Piernas",
-    "molt malament": "muy mal", "molt bé": "muy bien", "molt carregades": "muy cargadas", "molt fresques": "muy frescas",
-    "Ajustar la sessió d'avui segons el resultat": "Ajustar la sesión de hoy según el resultado",
-    "Desar": "Guardar", "Cancel·lar": "Cancelar", "Esborrar el registre": "Borrar el registro",
-    "Ja l'he feta": "Ya la he hecho", "Editar el registre": "Editar el registro", "Feta": "Hecha",
-    "Minuts": "Minutos", "Esforç (1-10)": "Esfuerzo (1-10)", "Notes": "Notas", "suau": "suave", "a tope": "a tope",
-    "Què fer": "Qué hacer", "Ruta": "Ruta", "Nutrició": "Nutrición", "Nota de la ruta": "Nota de la ruta",
-    "Obrir a Google Maps": "Abrir en Google Maps", "Ajustada a la teva forma": "Ajustada a tu forma",
-    "Ajustada pel control matinal": "Ajustada por el control matinal",
-    "Forma": "Forma", "Forma (CTL)": "Forma (CTL)", "Fatiga (ATL)": "Fatiga (ATL)", "Frescor (TSB)": "Frescura (TSB)",
-    "Setmana {0} de {1}": "Semana {0} de {1}", "descans": "descanso",
-    "Llegenda": "Leyenda", "feta": "hecha", "pendent": "pendiente", "no feta": "no hecha", "ajustada": "ajustada",
-    "Encara no tens pla. Omple el perfil i prem «Desar i fer el pla».": "Aún no tienes plan. Rellena el perfil y pulsa «Guardar y hacer el plan».",
-    "Benvingut! Omple el perfil i tindràs el teu pla.": "¡Bienvenido! Rellena el perfil y tendrás tu plan.",
-    "Nom": "Nombre", "Edat": "Edad", "Pes (kg)": "Peso (kg)", "Alçada (cm)": "Altura (cm)", "Sexe": "Sexo",
-    "Esport": "Deporte", "Bici": "Bici", "Córrer": "Correr", "Bici + córrer": "Bici + correr",
-    "Objectiu": "Objetivo", "Modalitat": "Modalidad", "Hores d'esport per setmana (ara)": "Horas de deporte por semana (ahora)",
-    "Dies per entrenar": "Días para entrenar", "Dades opcionals": "Datos opcionales", "FTP (W)": "FTP (W)",
-    "FC màxima": "FC máxima", "FC en repòs": "FC en reposo", "Cursa de referència": "Carrera de referencia",
-    "Temps (mm:ss o h:mm:ss)": "Tiempo (mm:ss o h:mm:ss)", "cap": "ninguna", "Desnivell de la cursa (m+)": "Desnivel de la carrera (m+)",
-    "Distància de la marxa o cursa (km)": "Distancia de la marcha o carrera (km)",
-    "El pla": "El plan", "Setmanes": "Semanas", "Inici (dd/mm/aaaa)": "Inicio (dd/mm/aaaa)", "el proper dilluns": "el próximo lunes",
-    "Data objectiu (dd/mm/aaaa)": "Fecha objetivo (dd/mm/aaaa)", "Km de la sortida llarga": "Km de la salida larga",
-    "Surto de": "Salgo de", "Rutes": "Rutas", "Comarques": "Comarcas", "Afegir força i mobilitat a casa": "Añadir fuerza y movilidad en casa",
-    "Desar i fer el pla": "Guardar y hacer el plan", "Revisa el formulari:": "Revisa el formulario:",
-    "Pla fet!": "¡Plan hecho!", "Desat.": "Guardado.", "Esborrat.": "Borrado.",
-    "Les teves dades": "Tus datos",
-    "Tot es desa en aquest mòbil, dins l'app. Fes una còpia de tant en tant: és el mateix fitxer que fa el programa Xoriguer de l'ordinador, i s'hi pot restaurar.":
-      "Todo se guarda en este móvil, dentro de la app. Haz una copia de vez en cuando: es el mismo archivo que hace el programa Xoriguer del ordenador, y se puede restaurar allí.",
-    "Desar una còpia de seguretat": "Guardar una copia de seguridad", "Idioma": "Idioma",
-    "Canviar l'idioma reinicia l'app.": "Cambiar el idioma reinicia la app.", "Sobre l'app": "Sobre la app",
-    "Versió de l'app": "Versión de la app", "Nucli de Xoriguer": "Núcleo de Xoriguer", "Mode": "Modo",
-    "Independent (sense el programa de l'ordinador)": "Independiente (sin el programa del ordenador)",
-    "Sobre els plans": "Sobre los planes", "Còpia desada.": "Copia guardada.",
-    "No s'ha pogut fer: ": "No se ha podido hacer: ", "Avui": "Hoy",
-    "Generant… (uns segons)": "Generando… (unos segundos)", "Sessió": "Sesión", "Tancar": "Cerrar",
-    "Tots els drets reservats.": "Todos los derechos reservados.", "Llicència": "Licencia",
-    "Sessions": "Sesiones", "Hores": "Horas", "Aquesta sessió encara no ha arribat.": "Esta sesión aún no ha llegado.",
-  },
-};
-const DIES = { ca: ["dl", "dt", "dc", "dj", "dv", "ds", "dg"], es: ["lu", "ma", "mi", "ju", "vi", "sá", "do"] };
-const DIES_LLARGS = { ca: ["Dilluns", "Dimarts", "Dimecres", "Dijous", "Divendres", "Dissabte", "Diumenge"],
-                      es: ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"] };
-const MESOS = { ca: ["gener", "febrer", "març", "abril", "maig", "juny", "juliol", "agost", "setembre", "octubre", "novembre", "desembre"],
-                es: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"] };
+// ── Idiomes ──────────────────────────────────────────────────────────────────
+// L'app és en català, castellà, francès i anglès. Cada fila de TEXTOS és [ca, es, fr, en] i la clau és el català.
+// El nucli de Xoriguer (els textos del pla) només sap català i castellà: en francès i anglès treballa en castellà
+// i aquí es tradueix el que és fix (noms de sessió, fases, opcions, forma, control matinal): vegeu NUCLI més avall.
+const IDIOMES = ["ca", "es", "fr", "en"];
+const NOMS_IDIOMA = { ca: "Català", es: "Castellano", fr: "Français", en: "English" };
+const TEXTOS = [
+  ["Avui", "Hoy", "Aujourd'hui", "Today"],
+  ["Setmana", "Semana", "Semaine", "Week"],
+  ["Perfil", "Perfil", "Profil", "Profile"],
+  ["Més", "Más", "Plus", "More"],
+  ["Preparant el motor de Xoriguer…", "Preparando el motor de Xoriguer…", "Préparation du moteur Xoriguer…", "Getting the Xoriguer engine ready…"],
+  ["La primera vegada triga una mica: després funciona sense cobertura.", "La primera vez tarda un poco: después funciona sin cobertura.",
+   "La première fois, cela prend un peu de temps : ensuite, l'app fonctionne sans réseau.", "The first time takes a little while: after that it works offline."],
+  ["Generant el pla…", "Generando el plan…", "Création du plan…", "Building the plan…"],
+  ["Motor a punt", "Motor listo", "Moteur prêt", "Engine ready"],
+  ["Error", "Error", "Erreur", "Error"],
+  ["Carregant", "Cargando", "Chargement", "Loading"],
+  ["Avui no toca res: descans.", "Hoy no toca nada: descanso.", "Rien aujourd'hui : repos.", "Nothing today: rest day."],
+  ["Propera sessió", "Próxima sesión", "Prochaine séance", "Next session"],
+  ["Com t'has llevat?", "¿Cómo te has levantado?", "Comment t'es-tu réveillé ?", "How did you wake up?"],
+  ["Control matinal", "Control matinal", "Bilan du matin", "Morning check"],
+  ["Encara no l'has fet. Són 20 segons i el pla s'ajusta a com et trobes.", "Aún no lo has hecho. Son 20 segundos y el plan se ajusta a cómo te encuentras.",
+   "Tu ne l'as pas encore fait. Cela prend 20 secondes et le plan s'adapte à ta forme du jour.", "You haven't done it yet. It takes 20 seconds and the plan adapts to how you feel."],
+  ["Fer el control matinal", "Hacer el control matinal", "Faire le bilan du matin", "Do the morning check"],
+  ["Tornar-lo a fer", "Volver a hacerlo", "Le refaire", "Do it again"],
+  ["Pulsacions en repòs (opcional)", "Pulsaciones en reposo (opcional)", "Fréquence cardiaque au repos (facultatif)", "Resting heart rate (optional)"],
+  ["Son", "Sueño", "Sommeil", "Sleep"],
+  ["Cames", "Piernas", "Jambes", "Legs"],
+  ["molt malament", "muy mal", "très mal", "very bad"],
+  ["molt bé", "muy bien", "très bien", "very good"],
+  ["molt carregades", "muy cargadas", "très lourdes", "very heavy"],
+  ["molt fresques", "muy frescas", "très fraîches", "very fresh"],
+  ["Ajustar la sessió d'avui segons el resultat", "Ajustar la sesión de hoy según el resultado", "Adapter la séance du jour selon le résultat", "Adjust today's session to the result"],
+  ["Desar", "Guardar", "Enregistrer", "Save"],
+  ["Esborrar el registre", "Borrar el registro", "Supprimer l'enregistrement", "Delete the entry"],
+  ["Ja l'he feta", "Ya la he hecho", "Je l'ai faite", "I've done it"],
+  ["Editar el registre", "Editar el registro", "Modifier l'enregistrement", "Edit the entry"],
+  ["Feta", "Hecha", "Faite", "Done"],
+  ["Minuts", "Minutos", "Minutes", "Minutes"],
+  ["Esforç (1-10)", "Esfuerzo (1-10)", "Effort (1-10)", "Effort (1-10)"],
+  ["Notes", "Notas", "Notes", "Notes"],
+  ["suau", "suave", "facile", "easy"],
+  ["a tope", "a tope", "à fond", "all out"],
+  ["Què fer", "Qué hacer", "Au programme", "What to do"],
+  ["Ruta", "Ruta", "Parcours", "Route"],
+  ["Nutrició", "Nutrición", "Nutrition", "Nutrition"],
+  ["Nota de la ruta", "Nota de la ruta", "Note sur le parcours", "Route note"],
+  ["Obrir a Google Maps", "Abrir en Google Maps", "Ouvrir dans Google Maps", "Open in Google Maps"],
+  ["Ajustada a la teva forma", "Ajustada a tu forma", "Adaptée à ta forme", "Adjusted to your fitness"],
+  ["Ajustada pel control matinal", "Ajustada por el control matinal", "Adaptée par le bilan du matin", "Adjusted by the morning check"],
+  ["Forma", "Forma", "Forme", "Fitness"],
+  ["Forma (CTL)", "Forma (CTL)", "Forme (CTL)", "Fitness (CTL)"],
+  ["Fatiga (ATL)", "Fatiga (ATL)", "Fatigue (ATL)", "Fatigue (ATL)"],
+  ["Frescor (TSB)", "Frescura (TSB)", "Fraîcheur (TSB)", "Form (TSB)"],
+  ["Setmana {0} de {1}", "Semana {0} de {1}", "Semaine {0} sur {1}", "Week {0} of {1}"],
+  ["descans", "descanso", "repos", "rest"],
+  ["Llegenda", "Leyenda", "Légende", "Key"],
+  ["feta", "hecha", "faite", "done"],
+  ["pendent", "pendiente", "à venir", "pending"],
+  ["no feta", "no hecha", "non faite", "missed"],
+  ["ajustada", "ajustada", "adaptée", "adjusted"],
+  ["Encara no tens pla. Omple el perfil i prem «Desar i fer el pla».", "Aún no tienes plan. Rellena el perfil y pulsa «Guardar y hacer el plan».",
+   "Tu n'as pas encore de plan. Remplis le profil et appuie sur « Enregistrer et créer le plan ».", "You don't have a plan yet. Fill in your profile and tap \"Save and build the plan\"."],
+  ["Benvingut! Omple el perfil i tindràs el teu pla.", "¡Bienvenido! Rellena el perfil y tendrás tu plan.", "Bienvenue ! Remplis le profil et tu auras ton plan.", "Welcome! Fill in your profile and you'll get your plan."],
+  ["Nom", "Nombre", "Nom", "Name"],
+  ["Edat", "Edad", "Âge", "Age"],
+  ["Pes (kg)", "Peso (kg)", "Poids (kg)", "Weight (kg)"],
+  ["Alçada (cm)", "Altura (cm)", "Taille (cm)", "Height (cm)"],
+  ["Sexe", "Sexo", "Sexe", "Sex"],
+  ["Esport", "Deporte", "Sport", "Sport"],
+  ["Bici", "Bici", "Vélo", "Bike"],
+  ["Córrer", "Correr", "Course à pied", "Running"],
+  ["Bici + córrer", "Bici + correr", "Vélo + course à pied", "Bike + running"],
+  ["Objectiu", "Objetivo", "Objectif", "Goal"],
+  ["Modalitat", "Modalidad", "Discipline", "Discipline"],
+  ["Hores d'esport per setmana (ara)", "Horas de deporte por semana (ahora)", "Heures de sport par semaine (actuellement)", "Hours of sport per week (now)"],
+  ["Dies per entrenar", "Días para entrenar", "Jours d'entraînement", "Training days"],
+  ["Dades opcionals", "Datos opcionales", "Données facultatives", "Optional data"],
+  ["FTP (W)", "FTP (W)", "FTP (W)", "FTP (W)"],
+  ["FC màxima", "FC máxima", "FC maximale", "Max HR"],
+  ["FC en repòs", "FC en reposo", "FC au repos", "Resting HR"],
+  ["Cursa de referència", "Carrera de referencia", "Course de référence", "Reference race"],
+  ["Temps (mm:ss o h:mm:ss)", "Tiempo (mm:ss o h:mm:ss)", "Temps (mm:ss ou h:mm:ss)", "Time (mm:ss or h:mm:ss)"],
+  ["cap", "ninguna", "aucune", "none"],
+  ["Desnivell de la cursa (m+)", "Desnivel de la carrera (m+)", "Dénivelé de la course (m D+)", "Race elevation gain (m)"],
+  ["Distància de la marxa o cursa (km)", "Distancia de la marcha o carrera (km)", "Distance de la randonnée ou de la course (km)", "Distance of the ride or race (km)"],
+  ["El pla", "El plan", "Le plan", "The plan"],
+  ["Setmanes", "Semanas", "Semaines", "Weeks"],
+  ["Inici (dd/mm/aaaa)", "Inicio (dd/mm/aaaa)", "Début (jj/mm/aaaa)", "Start (dd/mm/yyyy)"],
+  ["el proper dilluns", "el próximo lunes", "lundi prochain", "next Monday"],
+  ["Data objectiu (dd/mm/aaaa)", "Fecha objetivo (dd/mm/aaaa)", "Date de l'objectif (jj/mm/aaaa)", "Goal date (dd/mm/yyyy)"],
+  ["Km de la sortida llarga", "Km de la salida larga", "Km de la sortie longue", "Long ride distance (km)"],
+  ["Surto de", "Salgo de", "Je pars de", "Starting from"],
+  ["Rutes", "Rutas", "Parcours", "Routes"],
+  ["Comarques", "Comarcas", "Comarques (régions)", "Comarques (districts)"],
+  ["Afegir força i mobilitat a casa", "Añadir fuerza y movilidad en casa", "Ajouter du renforcement et de la mobilité à la maison", "Add strength and mobility at home"],
+  ["Desar i fer el pla", "Guardar y hacer el plan", "Enregistrer et créer le plan", "Save and build the plan"],
+  ["Revisa el formulari:", "Revisa el formulario:", "Vérifie le formulaire :", "Please check the form:"],
+  ["Pla fet!", "¡Plan hecho!", "Plan créé !", "Plan ready!"],
+  ["Desat.", "Guardado.", "Enregistré.", "Saved."],
+  ["Esborrat.", "Borrado.", "Supprimé.", "Deleted."],
+  ["Les teves dades", "Tus datos", "Tes données", "Your data"],
+  ["Tot es desa en aquest mòbil, dins l'app. Fes una còpia de tant en tant: és el mateix fitxer que fa el programa Xoriguer de l'ordinador, i s'hi pot restaurar.",
+   "Todo se guarda en este móvil, dentro de la app. Haz una copia de vez en cuando: es el mismo archivo que hace el programa Xoriguer del ordenador, y se puede restaurar allí.",
+   "Tout est enregistré sur ce téléphone, dans l'app. Fais une sauvegarde de temps en temps : c'est le même fichier que celui du programme Xoriguer pour ordinateur, et on peut l'y restaurer.",
+   "Everything is saved on this phone, inside the app. Make a backup now and then: it's the same file the Xoriguer desktop program makes, and it can be restored there."],
+  ["Desar una còpia de seguretat", "Guardar una copia de seguridad", "Enregistrer une sauvegarde", "Save a backup"],
+  ["Idioma", "Idioma", "Langue", "Language"],
+  ["Canviar l'idioma reinicia l'app.", "Cambiar el idioma reinicia la app.", "Changer de langue redémarre l'app.", "Changing the language restarts the app."],
+  ["Els textos del pla (sessions, consells) surten en castellà.", "Los textos del plan (sesiones, consejos) salen en castellano.",
+   "Les textes du plan (détail des séances, conseils) s'affichent en espagnol.", "The plan texts (session details, tips) are shown in Spanish."],
+  ["Sobre l'app", "Sobre la app", "À propos de l'app", "About the app"],
+  ["Versió de l'app", "Versión de la app", "Version de l'app", "App version"],
+  ["Nucli de Xoriguer", "Núcleo de Xoriguer", "Moteur Xoriguer", "Xoriguer engine"],
+  ["Mode", "Modo", "Mode", "Mode"],
+  ["Independent (sense el programa de l'ordinador)", "Independiente (sin el programa del ordenador)", "Autonome (sans le programme pour ordinateur)", "Standalone (without the desktop program)"],
+  ["Sobre els plans", "Sobre los planes", "À propos des plans", "About the plans"],
+  ["Còpia desada.", "Copia guardada.", "Sauvegarde enregistrée.", "Backup saved."],
+  ["No s'ha pogut fer: ", "No se ha podido hacer: ", "Impossible : ", "Couldn't do it: "],
+  ["Generant… (uns segons)", "Generando… (unos segundos)", "Création… (quelques secondes)", "Building… (a few seconds)"],
+  ["Tancar", "Cerrar", "Fermer", "Close"],
+  ["Tots els drets reservats.", "Todos los derechos reservados.", "Tous droits réservés.", "All rights reserved."],
+  ["Llicència", "Licencia", "Licence", "Licence"],
+  ["Aquesta sessió encara no ha arribat.", "Esta sesión aún no ha llegado.", "Cette séance n'est pas encore arrivée.", "This session hasn't come up yet."],
+  ["XoriguerAPPplans: el teu pla d'entrenament de Xoriguer al mòbil.", "XoriguerAPPplans: tu plan de entrenamiento de Xoriguer en el móvil.",
+   "XoriguerAPPplans : ton plan d'entraînement Xoriguer sur ton téléphone.", "XoriguerAPPplans: your Xoriguer training plan on your phone."],
+];
 
+// Textos fixos que arriben del nucli: [ca, es, fr, en]. En fr i en el nucli treballa en castellà i es busquen per la
+// columna es. El que no hi és (descripció de les sessions, nutrició, rutes, avisos i errors del perfil) surt en castellà.
+const NUCLI = [
+  ["Home", "Hombre", "Homme", "Male"],
+  ["Dona", "Mujer", "Femme", "Female"],
+  ["Carretera", "Carretera", "Route", "Road"],
+  ["Gravel (pistes i camins)", "Gravel (pistas y caminos)", "Gravel (pistes et chemins)", "Gravel (tracks and trails)"],
+  ["BTT (muntanya)", "BTT (montaña)", "VTT (montagne)", "MTB (mountain)"],
+  ["Barrejar (meves + programa)", "Mezclar (mías + programa)", "Mélanger (les miens + programme)", "Mix (mine + program)"],
+  ["Prioritzar les meves", "Priorizar las mías", "Priorité aux miens", "Prefer mine"],
+  ["Només les meves", "Solo las mías", "Seulement les miens", "Only mine"],
+  ["Millorar la forma física", "Mejorar la forma física", "Améliorer la condition physique", "Get fitter"],
+  ["Marxa de 90-120 km", "Marcha de 90-120 km", "Cyclosportive de 90-120 km", "Sportive of 90-120 km"],
+  ["Gran fons de 140-200 km", "Gran fondo de 140-200 km", "Gran fondo de 140-200 km", "Gran fondo of 140-200 km"],
+  ["Millorar pujant ports", "Mejorar subiendo puertos", "Progresser en montée de cols", "Climb better"],
+  ["Rendiment / competició", "Rendimiento / competición", "Performance / compétition", "Performance / racing"],
+  ["Perdre pes", "Perder peso", "Perdre du poids", "Lose weight"],
+  ["Marxa de BTT de 40-60 km", "Marcha de BTT de 40-60 km", "Randonnée VTT de 40-60 km", "MTB event of 40-60 km"],
+  ["Marxa llarga de BTT de 70-100 km", "Marcha larga de BTT de 70-100 km", "Longue randonnée VTT de 70-100 km", "Long MTB event of 70-100 km"],
+  ["Millorar la forma (córrer amb regularitat)", "Mejorar la forma (correr con regularidad)", "Améliorer la forme (courir régulièrement)", "Get fitter (run regularly)"],
+  ["Cursa de 5 km", "Carrera de 5 km", "Course de 5 km", "5 km race"],
+  ["Cursa de 10 km", "Carrera de 10 km", "Course de 10 km", "10 km race"],
+  ["Cursa de 15 km", "Carrera de 15 km", "Course de 15 km", "15 km race"],
+  ["Mitja marató (21 km; també curses de 20 km)", "Media maratón (21 km; también carreras de 20 km)", "Semi-marathon (21 km ; aussi les courses de 20 km)", "Half marathon (21 km; also 20 km races)"],
+  ["Marató (42 km)", "Maratón (42 km)", "Marathon (42 km)", "Marathon (42 km)"],
+  ["Trail curt (fins a 21 km)", "Trail corto (hasta 21 km)", "Trail court (jusqu'à 21 km)", "Short trail (up to 21 km)"],
+  ["Trail llarg (21-42 km)", "Trail largo (21-42 km)", "Trail long (21-42 km)", "Long trail (21-42 km)"],
+  ["Ultra trail (més de 42 km)", "Ultra trail (más de 42 km)", "Ultra-trail (plus de 42 km)", "Ultra trail (over 42 km)"],
+  ["Mitja marató (21,1 km)", "Media maratón (21,1 km)", "Semi-marathon (21,1 km)", "Half marathon (21.1 km)"],
+  ["Marató (42,2 km)", "Maratón (42,2 km)", "Marathon (42,2 km)", "Marathon (42.2 km)"],
+  ["Base aeròbica", "Base aeróbica", "Base aérobie", "Aerobic base"],
+  ["Construcció", "Construcción", "Développement", "Build"],
+  ["Específic", "Específico", "Spécifique", "Specific"],
+  ["Descàrrega", "Descarga", "Récupération", "Recovery week"],
+  ["Afinament", "Afinamiento", "Affûtage", "Taper"],
+  ["Recuperació activa", "Recuperación activa", "Récupération active", "Active recovery"],
+  ["Resistència aeròbica", "Resistencia aeróbica", "Endurance aérobie", "Aerobic endurance"],
+  ["Sortida llarga de fons", "Salida larga de fondo", "Sortie longue d'endurance", "Long endurance ride"],
+  ["Fons amb ports", "Fondo con puertos", "Endurance avec cols", "Endurance with climbs"],
+  ["Llindar (FTP)", "Umbral (FTP)", "Seuil (FTP)", "Threshold (FTP)"],
+  ["VO2 màx", "VO2 máx", "VO2 max", "VO2 max"],
+  ["Anaeròbic i esprints", "Anaeróbico y esprints", "Anaérobie et sprints", "Anaerobic and sprints"],
+  ["Força en pujada", "Fuerza en subida", "Force en montée", "Climbing strength"],
+  ["Repeticions en port", "Repeticiones en puerto", "Répétitions en col", "Climb repeats"],
+  ["Activació", "Activación", "Activation", "Activation"],
+  ["🏁 Dia de l'objectiu", "🏁 Día del objetivo", "🏁 Jour de l'objectif", "🏁 Goal day"],
+  ["Fons de BTT", "Fondo de BTT", "Endurance VTT", "MTB endurance"],
+  ["Tècnica de BTT", "Técnica de BTT", "Technique VTT", "MTB skills"],
+  ["Rampes explosives (BTT)", "Rampas explosivas (BTT)", "Rampes explosives (VTT)", "Explosive climbs (MTB)"],
+  ["Ritme de cursa BTT", "Ritmo de carrera BTT", "Allure de course VTT", "MTB race pace"],
+  ["Fons de gravel", "Fondo de gravel", "Endurance gravel", "Gravel endurance"],
+  ["Tempo per pista", "Tempo por pista", "Tempo sur piste", "Gravel tempo"],
+  ["Sweet spot per pista", "Sweet spot por pista", "Sweet spot sur piste", "Gravel sweet spot"],
+  ["Llindar en pujada de pista", "Umbral en subida de pista", "Seuil en montée sur piste", "Gravel threshold climb"],
+  ["Canvis de ritme de gravel", "Cambios de ritmo de gravel", "Changements de rythme en gravel", "Gravel pace changes"],
+  ["Força en pista", "Fuerza en pista", "Force sur piste", "Gravel strength"],
+  ["Força a casa", "Fuerza en casa", "Renforcement à la maison", "Strength at home"],
+  ["Força de manteniment", "Fuerza de mantenimiento", "Renforcement d'entretien", "Maintenance strength"],
+  ["Mobilitat i core", "Movilidad y core", "Mobilité et gainage", "Mobility and core"],
+  ["Força", "Fuerza", "Renforcement", "Strength"],
+  ["Mobilitat", "Movilidad", "Mobilité", "Mobility"],
+  ["Trot de recuperació", "Trote de recuperación", "Footing de récupération", "Recovery jog"],
+  ["Rodatge suau", "Rodaje suave", "Footing facile", "Easy run"],
+  ["Tirada llarga", "Tirada larga", "Sortie longue", "Long run"],
+  ["Tirada llarga amb ritme objectiu", "Tirada larga con ritmo objetivo", "Sortie longue à allure cible", "Long run at goal pace"],
+  ["Llindar (tempo)", "Umbral (tempo)", "Seuil (tempo)", "Threshold (tempo)"],
+  ["Intervals VO2 màx", "Intervalos VO2 máx", "Fractionné VO2 max", "VO2 max intervals"],
+  ["Sèries curtes (velocitat)", "Series cortas (velocidad)", "Fractionné court (vitesse)", "Short reps (speed)"],
+  ["Sèries en pujada", "Series en cuesta", "Fractionné en côte", "Hill reps"],
+  ["Test de 5 km", "Test de 5 km", "Test de 5 km", "5 km test"],
+  ["Caminar i córrer", "Caminar y correr", "Marche et course", "Walk and run"],
+  ["Pujades de trail", "Subidas de trail", "Montées de trail", "Trail climbs"],
+  ["Tirada llarga amb desnivell", "Tirada larga con desnivel", "Sortie longue avec dénivelé", "Long run with climbing"],
+  ["🏁 Cursa objectiu", "🏁 Carrera objetivo", "🏁 Course objectif", "🏁 Goal race"],
+  ["Xoriguer crea plans basats en les guies dels entrenadors i els adapta a la teva forma real a mesura que entrenes. Són una bona base per entrenar pel teu compte, però no substitueixen un entrenador professional, que et pot planificar i seguir de prop. Si fa temps que no fas esport, tens més de 40 anys o algun problema de salut, consulta el metge abans de començar.",
+   "Xoriguer crea planes basados en las guías de los entrenadores y los adapta a tu forma real a medida que entrenas. Son una buena base para entrenar por tu cuenta, pero no sustituyen a un entrenador profesional, que te puede planificar y seguir de cerca. Si hace tiempo que no haces deporte, tienes más de 40 años o algún problema de salud, consulta al médico antes de empezar.",
+   "Xoriguer crée des plans fondés sur les méthodes des entraîneurs et les adapte à ta forme réelle au fil de tes entraînements. C'est une bonne base pour t'entraîner seul, mais cela ne remplace pas un entraîneur professionnel, qui peut te planifier et te suivre de près. Si tu n'as pas fait de sport depuis longtemps, si tu as plus de 40 ans ou un problème de santé, consulte un médecin avant de commencer.",
+   "Xoriguer builds plans based on coaches' guidelines and adapts them to your real fitness as you train. They're a good base for training on your own, but they don't replace a professional coach, who can plan and follow you closely. If you haven't done sport for a while, are over 40 or have any health problem, see a doctor before you start."],
+  ["Encara no hi ha prou dades", "Aún no hay suficientes datos", "Pas encore assez de données", "Not enough data yet"],
+  ["Marca les sessions fetes o importa les teves activitats (Garmin, Strava...): amb 4 activitats de les darreres 3 setmanes el programa ja coneix la teva forma real.",
+   "Marca las sesiones hechas o importa tus actividades (Garmin, Strava...): con 4 actividades de las últimas 3 semanas el programa ya conoce tu forma real.",
+   "Marque les séances faites ou importe tes activités (Garmin, Strava...) : avec 4 activités des 3 dernières semaines, le programme connaît ta forme réelle.",
+   "Mark the sessions you've done or import your activities (Garmin, Strava...): with 4 activities from the last 3 weeks the program knows your real fitness."],
+  ["Fatiga molt alta", "Fatiga muy alta", "Fatigue très élevée", "Very high fatigue"],
+  ["Necessites descansar: fes 2-3 dies suaus o de descans abans de tornar a la qualitat.", "Necesitas descansar: haz 2-3 días suaves o de descanso antes de volver a la calidad.",
+   "Tu as besoin de repos : fais 2-3 jours faciles ou de repos avant de reprendre les séances de qualité.", "You need rest: do 2-3 easy or rest days before going back to quality sessions."],
+  ["Carregat: estàs entrenant", "Cargado: estás entrenando", "Chargé : tu t'entraînes", "Loaded: you're training"],
+  ["És la zona on es millora. Vigila el son i no afegeixis intensitat extra.", "Es la zona donde se mejora. Vigila el sueño y no añadas intensidad extra.",
+   "C'est la zone où l'on progresse. Surveille ton sommeil et n'ajoute pas d'intensité.", "This is where you improve. Watch your sleep and don't add extra intensity."],
+  ["Equilibrat", "Equilibrado", "Équilibré", "Balanced"],
+  ["Bon moment per a sessions de qualitat.", "Buen momento para sesiones de calidad.", "Bon moment pour des séances de qualité.", "A good time for quality sessions."],
+  ["Fresc", "Fresco", "Frais", "Fresh"],
+  ["Bon moment per a un test, una cursa o una sortida exigent.", "Buen momento para un test, una carrera o una salida exigente.",
+   "Bon moment pour un test, une course ou une sortie exigeante.", "A good time for a test, a race or a hard ride."],
+  ["Molt fresc: perds forma", "Muy fresco: pierdes forma", "Très frais : tu perds de la forme", "Very fresh: you're losing fitness"],
+  ["Fa dies que entrenes poc. Torna a l'activitat de mica en mica.", "Hace días que entrenas poco. Vuelve a la actividad poco a poco.",
+   "Tu t'entraînes peu depuis quelques jours. Reprends petit à petit.", "You haven't trained much for a few days. Ease back into it."],
+  ["🟢 Endavant: fes la sessió tal com està", "🟢 Adelante: haz la sesión tal como está", "🟢 C'est parti : fais la séance telle quelle", "🟢 Go ahead: do the session as planned"],
+  ["🟡 Compte: fes-la més suau", "🟡 Cuidado: hazla más suave", "🟡 Attention : fais-la plus facile", "🟡 Careful: make it easier"],
+  ["🔴 Avui toca recuperar", "🔴 Hoy toca recuperar", "🔴 Aujourd'hui, récupération", "🔴 Today is for recovery"],
+  ["has dormit molt malament", "has dormido muy mal", "tu as très mal dormi", "you slept very badly"],
+  ["has dormit poc o malament", "has dormido poco o mal", "tu as peu ou mal dormi", "you slept little or badly"],
+  ["cames molt carregades o amb dolor", "piernas muy cargadas o con dolor", "jambes très lourdes ou douloureuses", "legs very heavy or sore"],
+  ["cames cansades", "piernas cansadas", "jambes fatiguées", "tired legs"],
+];
+// Textos del nucli amb xifres: [patró en castellà, fr, en] ($1, $2… són les xifres).
+const NUCLI_PATRONS = [
+  [/^pulsaciones en reposo (\d+) ppm por encima de lo normal \((\d+)\)$/, "fréquence au repos $1 bpm au-dessus de la normale ($2)", "resting heart rate $1 bpm above normal ($2)"],
+  [/^pulsaciones en reposo algo altas \(\+(\d+) ppm\)$/, "fréquence au repos un peu élevée (+$1 bpm)", "resting heart rate a bit high (+$1 bpm)"],
+];
+
+function idiomaDelSistema() {
+  const l = (navigator.language || "").toLowerCase().slice(0, 2);
+  if (l === "ca") return "ca";
+  if (l === "es" || l === "gl" || l === "eu") return "es";
+  if (l === "fr") return "fr";
+  return "en";
+}
 const ls = {
   get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* sense espai o bloquejat */ } },
 };
-const IDIOMA = ls.get("xap.idioma", (navigator.language || "ca").startsWith("es") ? "es" : "ca");
+const IDIOMA = (() => { const v = ls.get("xap.idioma", null); return IDIOMES.includes(v) ? v : idiomaDelSistema(); })();
+const COL = IDIOMES.indexOf(IDIOMA);
+const IDIOMA_NUCLI = IDIOMA === "ca" ? "ca" : "es";           // el nucli només sap català i castellà
+const LOCALE = { ca: "ca-ES", es: "es-ES", fr: "fr-FR", en: "en-GB" }[IDIOMA];
+const _TEXTOS = new Map(TEXTOS.map((f) => [f[0], f]));
+const _NUCLI = new Map(NUCLI.map((f) => [f[IDIOMES.indexOf(IDIOMA_NUCLI)], f]));
 function t(text, ...args) {
-  let s = (IDIOMA === "es" && TEXTOS.es[text]) || text;
+  const f = _TEXTOS.get(text);
+  let s = (f && f[COL]) || text;
   args.forEach((a, i) => { s = s.replace(`{${i}}`, a); });
   return s;
 }
+/** Text que ve del nucli (ja en ca o es): en fr i en es tradueix si és un dels fixos; si no, es deixa com ve. */
+function tn(text) {
+  if (IDIOMA === IDIOMA_NUCLI || !text) return text ?? "";
+  const f = _NUCLI.get(text);
+  if (f) return f[COL];
+  for (const [re, fr, en] of NUCLI_PATRONS) if (re.test(text)) return text.replace(re, IDIOMA === "fr" ? fr : en);
+  return text;
+}
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const $ = (sel) => document.querySelector(sel);
+
+const DIES = { ca: ["dl", "dt", "dc", "dj", "dv", "ds", "dg"], es: ["lu", "ma", "mi", "ju", "vi", "sá", "do"],
+               fr: ["lun", "mar", "mer", "jeu", "ven", "sam", "dim"], en: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] };
+const DIES_LLARGS = { ca: ["Dilluns", "Dimarts", "Dimecres", "Dijous", "Divendres", "Dissabte", "Diumenge"],
+                      es: ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"] };
+const MESOS = { ca: ["gener", "febrer", "març", "abril", "maig", "juny", "juliol", "agost", "setembre", "octubre", "novembre", "desembre"],
+                es: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"] };
 
 function isoLocal(d = new Date()) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -81,8 +292,10 @@ function diaSetmana(iso) { return (dataDe(iso).getDay() + 6) % 7; }            /
 function sumarDies(iso, n) { const d = dataDe(iso); d.setDate(d.getDate() + n); return isoLocal(d); }
 function dataLlarga(iso) {
   const d = dataDe(iso);
-  return IDIOMA === "es" ? `${DIES_LLARGS.es[diaSetmana(iso)]}, ${d.getDate()} de ${MESOS.es[d.getMonth()]}`
-                         : `${DIES_LLARGS.ca[diaSetmana(iso)]}, ${d.getDate()} ${/^[aeiouà]/.test(MESOS.ca[d.getMonth()]) ? "d'" : "de "}${MESOS.ca[d.getMonth()]}`;
+  if (IDIOMA === "es") return `${DIES_LLARGS.es[diaSetmana(iso)]}, ${d.getDate()} de ${MESOS.es[d.getMonth()]}`;
+  if (IDIOMA === "ca") return `${DIES_LLARGS.ca[diaSetmana(iso)]}, ${d.getDate()} ${/^[aeiouà]/.test(MESOS.ca[d.getMonth()]) ? "d'" : "de "}${MESOS.ca[d.getMonth()]}`;
+  const s = d.toLocaleDateString(LOCALE, { weekday: "long", day: "numeric", month: "long" });
+  return s.charAt(0).toUpperCase() + s.slice(1);
 }
 function avui() { return isoLocal(); }
 
@@ -157,7 +370,7 @@ async function refrescarPla(forcar = false) {
 // ── Peces comunes ────────────────────────────────────────────────────────────
 function etiquetesSessio(s) {
   let h = `<span class="etiqueta t">${esc(s.durada)}</span>`;
-  if (s.zona) h += `<span class="etiqueta">${esc(s.zona)}</span>`;
+  if (s.zona) h += `<span class="etiqueta">${esc(tn(s.zona))}</span>`;
   if (s.tss) h += `<span class="etiqueta">TSS ${Math.round(s.tss)}</span>`;
   if (s.adaptada) h += `<span class="etiqueta b">${t("Ajustada a la teva forma")}</span>`;
   if (s.matinal) h += `<span class="etiqueta g">${t("Ajustada pel control matinal")}</span>`;
@@ -179,7 +392,7 @@ function targetaSessio(s, destacada = false) {
   }
   const potRegistrar = s.data <= avui();
   return `<div class="targeta${destacada ? " destacada" : ""}">
-    <h2>${esc(s.nom)}</h2>
+    <h2>${esc(tn(s.nom))}</h2>
     <div style="margin-top:6px">${etiquetesSessio(s)}</div>
     ${s.feta && s.feta.compliment ? `<p class="suau">${esc(s.feta.compliment)}</p>` : ""}
     ${blocText(t("Què fer"), s.treball || s.descripcio)}
@@ -196,7 +409,7 @@ function lligarBotonsSessio(arrel) {
     b.addEventListener("click", () => obrirRegistre(E.pla.sessions[Number(b.dataset.registrar)])));
 }
 function avisPla() {
-  return E.info ? `<p class="avis-pla">${esc(E.info.avis_pla)}</p>` : "";
+  return E.info ? `<p class="avis-pla">${esc(tn(E.info.avis_pla))}</p>` : "";
 }
 
 // ── Pantalla Avui ────────────────────────────────────────────────────────────
@@ -215,7 +428,7 @@ function pintarAvui() {
   let h = `<div class="titol"><h1>${esc(dataLlarga(a))}</h1></div>`;
   h += `<div class="targeta"${m ? ` style="border-color:${colors[m.nivell]}"` : ""}>
     <h3>☀ ${t("Control matinal")}</h3>
-    ${m ? `<p style="margin:6px 0 0">${esc(m.titol)}</p>${m.motius.length ? `<p class="suau">${esc(m.motius.join("; "))}</p>` : ""}`
+    ${m ? `<p style="margin:6px 0 0">${esc(tn(m.titol))}</p>${m.motius.length ? `<p class="suau">${esc(m.motius.map(tn).join("; "))}</p>` : ""}`
         : `<p class="suau" style="margin:6px 0 0">${t("Encara no l'has fet. Són 20 segons i el pla s'ajusta a com et trobes.")}</p>`}
     <div class="botons"><button class="boto${m ? "" : " principal"} ample" id="bt-matinal">${m ? t("Tornar-lo a fer") : t("Fer el control matinal")}</button></div>
   </div>`;
@@ -231,9 +444,9 @@ function pintarAvui() {
   }
   const f = E.pla.forma;
   if (f) {
-    h += `<div class="targeta"><h3>📈 ${t("Forma")}: ${esc(f.titol)}</h3>
+    h += `<div class="targeta"><h3>📈 ${t("Forma")}: ${esc(tn(f.titol))}</h3>
       <div class="xifres"><div><b>${f.ctl}</b><span>${t("Forma (CTL)")}</span></div><div><b>${f.atl}</b><span>${t("Fatiga (ATL)")}</span></div>
-      <div><b>${f.tsb > 0 ? "+" : ""}${f.tsb}</b><span>${t("Frescor (TSB)")}</span></div></div><p class="suau">${esc(f.text)}</p></div>`;
+      <div><b>${f.tsb > 0 ? "+" : ""}${f.tsb}</b><span>${t("Frescor (TSB)")}</span></div></div><p class="suau">${esc(tn(f.text))}</p></div>`;
   }
   el.innerHTML = h + avisPla();
   $("#bt-matinal").onclick = obrirMatinal;
@@ -262,7 +475,7 @@ function pintarSetmana() {
   const inici = sumarDies(E.pla.inici, (n - 1) * 7);
   let h = `<div class="navset"><button class="boto" id="s-ant" ${n <= 1 ? "disabled" : ""}>‹</button>
     <div class="info"><h2>${t("Setmana {0} de {1}", n, E.pla.setmanes)}</h2>
-    <div class="suau">${esc(r.fase || "")} · ${esc(r.durada || "")} · TSS ${esc(r.tss ?? "")}</div></div>
+    <div class="suau">${esc(tn(r.fase || ""))} · ${esc(r.durada || "")} · TSS ${esc(r.tss ?? "")}</div></div>
     <button class="boto" id="s-seg" ${n >= E.pla.setmanes ? "disabled" : ""}>›</button></div>`;
   if (r.nota) h += `<div class="targeta" style="border-color:var(--blau)"><p class="suau" style="margin:0">📈 ${esc(r.nota)}</p></div>`;
   for (let i = 0; i < 7; i++) {
@@ -271,7 +484,7 @@ function pintarSetmana() {
     const dd = dataDe(d);
     h += `<div class="dia${d === avui() ? " avui" : ""}" data-dia="${d}">
       <div class="data"><span>${DIES[IDIOMA][i]}</span><b>${dd.getDate()}</b></div><div class="ses">`;
-    h += ss.length ? ss.map((s) => `<div><span class="semafor ${classeSemafor(s)}"></span><span class="nom">${esc(s.nom)}</span>
+    h += ss.length ? ss.map((s) => `<div><span class="semafor ${classeSemafor(s)}"></span><span class="nom">${esc(tn(s.nom))}</span>
       <span class="suau">${esc(s.durada)}</span></div>`).join("") : `<div class="descans">${t("descans")}</div>`;
     h += `</div></div>`;
   }
@@ -307,7 +520,7 @@ function obrirRegistre(s) {
   const f = s.feta;
   const minuts = f ? Math.round(f.minuts) : Math.round(s.hores * 60);
   const rpe = f && f.rpe ? f.rpe : Math.max(2, Math.min(9, Math.round(((s.tss / Math.max(s.hores, 0.1) / 100) ** 0.5 - 0.45) / 0.055)));
-  modal(`<button class="tancar" data-tancar>×</button><h2>${esc(s.nom)}</h2><p class="suau">${esc(dataLlarga(s.data))} · ${esc(s.durada)}</p>
+  modal(`<button class="tancar" data-tancar>×</button><h2>${esc(tn(s.nom))}</h2><p class="suau">${esc(dataLlarga(s.data))} · ${esc(s.durada)}</p>
     <form id="f-reg">
       <label>${t("Minuts")}</label><input name="minuts" type="number" inputmode="numeric" min="1" max="1440" value="${minuts}" required>
       <label>${t("Esforç (1-10)")}: <b id="rpe-v">${rpe}</b></label>
@@ -358,7 +571,7 @@ function obrirMatinal() {
   const dades = () => JSON.stringify({ fc: form.fc.value, son: v.son, cames: v.cames, aplicat: form.aplicat.checked });
   const valorar = async () => {
     const r = await motor.json("valorar_matinal", dades(), avui());
-    $("#valoracio").innerHTML = `<b>${esc(r.titol)}</b>${r.motius.length ? `<div class="suau">${esc(r.motius.join("; "))}</div>` : ""}`;
+    $("#valoracio").innerHTML = `<b>${esc(tn(r.titol))}</b>${r.motius.length ? `<div class="suau">${esc(r.motius.map(tn).join("; "))}</div>` : ""}`;
   };
   form.querySelectorAll("[data-seg]").forEach((g) => g.querySelectorAll("button").forEach((b) => (b.onclick = () => {
     v[g.dataset.seg] = Number(b.dataset.v);
@@ -371,7 +584,7 @@ function obrirMatinal() {
     const r = await motor.json("matinal", dades(), avui());
     tancarModal();
     await refrescarPla();
-    toast(r.titol);
+    toast(tn(r.titol));
     pintar();
   };
   valorar();
@@ -379,7 +592,7 @@ function obrirMatinal() {
 
 // ── Pantalla Perfil ──────────────────────────────────────────────────────────
 function opcionsSelect(dic, valor) {
-  return Object.entries(dic).map(([k, v]) => `<option value="${esc(k)}" ${String(k) === String(valor) ? "selected" : ""}>${esc(v)}</option>`).join("");
+  return Object.entries(dic).map(([k, v]) => `<option value="${esc(k)}" ${String(k) === String(valor) ? "selected" : ""}>${esc(tn(String(v)))}</option>`).join("");
 }
 function pintarPerfil() {
   const el = $("#p-perfil");
@@ -495,14 +708,14 @@ function pintarMes() {
       <p class="suau">${t("Tot es desa en aquest mòbil, dins l'app. Fes una còpia de tant en tant: és el mateix fitxer que fa el programa Xoriguer de l'ordinador, i s'hi pot restaurar.")}</p>
       <div class="botons"><button class="boto ample" id="bt-copia" ${motor.llest ? "" : "disabled"}>⬇ ${t("Desar una còpia de seguretat")}</button></div></div>
     <div class="targeta"><h3>🌐 ${t("Idioma")}</h3>
-      <div class="segment" style="margin-top:10px"><button type="button" data-idioma="ca" class="${IDIOMA === "ca" ? "sel" : ""}">Català</button>
-      <button type="button" data-idioma="es" class="${IDIOMA === "es" ? "sel" : ""}">Castellano</button></div>
-      <p class="suau">${t("Canviar l'idioma reinicia l'app.")}</p></div>
+      <div class="segment" style="margin-top:10px;flex-wrap:wrap">${IDIOMES.map((k) =>
+        `<button type="button" data-idioma="${k}" class="${IDIOMA === k ? "sel" : ""}" style="flex:1 1 40%">${NOMS_IDIOMA[k]}</button>`).join("")}</div>
+      <p class="suau">${t("Canviar l'idioma reinicia l'app.")}${IDIOMA !== IDIOMA_NUCLI ? " " + t("Els textos del pla (sessions, consells) surten en castellà.") : ""}</p></div>
     <div class="targeta"><h3>ℹ ${t("Sobre l'app")}</h3>
       <p class="suau">${t("Versió de l'app")}: ${VERSIO_APP}<br>${t("Nucli de Xoriguer")}: ${esc(i.versio_nucli || "–")}<br>
       ${t("Mode")}: ${t("Independent (sense el programa de l'ordinador)")}</p>
       <p class="suau">© 2026 Xorigu3r · ${t("Tots els drets reservats.")} <a href="LLICENCIA.txt" target="_blank" rel="noopener">${t("Llicència")}</a></p></div>
-    <div class="targeta"><h3>${t("Sobre els plans")}</h3><p class="suau">${esc(i.avis_pla || "")}</p></div>`;
+    <div class="targeta"><h3>${t("Sobre els plans")}</h3><p class="suau">${esc(tn(i.avis_pla || ""))}</p></div>`;
   $("#bt-copia").onclick = async () => {
     try {
       const c = await motor.json("copia");
@@ -526,6 +739,7 @@ function pintarMes() {
 // ── Arrencada ────────────────────────────────────────────────────────────────
 async function arrencar() {
   document.documentElement.lang = IDIOMA;
+  document.querySelector('meta[name="description"]').content = t("XoriguerAPPplans: el teu pla d'entrenament de Xoriguer al mòbil.");
   document.querySelectorAll("[data-t]").forEach((x) => (x.textContent = t(x.dataset.t)));
   document.querySelectorAll("nav button").forEach((b) => (b.onclick = () => anar(b.dataset.p)));
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("service-worker.js").catch(() => {});
@@ -535,7 +749,7 @@ async function arrencar() {
   else carregant(t("Preparant el motor de Xoriguer…"), t("La primera vegada triga una mica: després funciona sense cobertura."));
   motor.iniciar();
   try {
-    E.info = JSON.parse(await motor.crida("arrencar", IDIOMA));
+    E.info = JSON.parse(await motor.crida("arrencar", IDIOMA_NUCLI));
     ls.set("xap.info", E.info);
     motor.llest = true;
     E.perfil = await motor.json("perfil");
