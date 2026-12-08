@@ -12,7 +12,7 @@ from pathlib import Path
 
 ARREL = Path(__file__).resolve().parent.parent
 PRIVAT = (ARREL / "eines" / "repo_privat.txt").read_text(encoding="utf-8").strip()
-CONSERVA = {".git", ".nojekyll", "README.md", "eines"}           # el que és propi d'aquest repo
+CONSERVA = {".git", ".nojekyll", "README.md", "CLAUDE.md", "eines"}           # el que és propi d'aquest repo
 FORA = {"_redirects", "assetlinks.json", ".well-known"}           # coses de Cloudflare / de l'arrel del domini
 
 
