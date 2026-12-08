@@ -1,12 +1,12 @@
 /* XoriguerAPPplans · l'app (pantalles). El càlcul el fa el nucli de Xoriguer, al motor (nucli.js). */
 "use strict";
 
-const VERSIO_APP = "1.1.0";
+const VERSIO_APP = "1.2.0";
 
 // ── Idiomes ──────────────────────────────────────────────────────────────────
 // L'app és en català, castellà, francès i anglès. Cada fila de TEXTOS és [ca, es, fr, en] i la clau és el català.
-// El nucli de Xoriguer (els textos del pla) només sap català i castellà: en francès i anglès treballa en castellà
-// i aquí es tradueix el que és fix (noms de sessió, fases, opcions, forma, control matinal): vegeu NUCLI més avall.
+// Els textos del pla (sessions, consells, errors del perfil) els escriu el nucli de Xoriguer en l'idioma de l'app:
+// el nucli també és en català, castellà, francès i anglès (Xoriguer-codi/idioma.py i traduccions_*.py).
 const IDIOMES = ["ca", "es", "fr", "en"];
 const NOMS_IDIOMA = { ca: "Català", es: "Castellano", fr: "Français", en: "English" };
 const TEXTOS = [
@@ -113,8 +113,6 @@ const TEXTOS = [
   ["Desar una còpia de seguretat", "Guardar una copia de seguridad", "Enregistrer une sauvegarde", "Save a backup"],
   ["Idioma", "Idioma", "Langue", "Language"],
   ["Canviar l'idioma reinicia l'app.", "Cambiar el idioma reinicia la app.", "Changer de langue redémarre l'app.", "Changing the language restarts the app."],
-  ["Els textos del pla (sessions, consells) surten en castellà.", "Los textos del plan (sesiones, consejos) salen en castellano.",
-   "Les textes du plan (détail des séances, conseils) s'affichent en espagnol.", "The plan texts (session details, tips) are shown in Spanish."],
   ["Sobre l'app", "Sobre la app", "À propos de l'app", "About the app"],
   ["Versió de l'app", "Versión de la app", "Version de l'app", "App version"],
   ["Nucli de Xoriguer", "Núcleo de Xoriguer", "Moteur Xoriguer", "Xoriguer engine"],
@@ -132,116 +130,6 @@ const TEXTOS = [
    "XoriguerAPPplans : ton plan d'entraînement Xoriguer sur ton téléphone.", "XoriguerAPPplans: your Xoriguer training plan on your phone."],
 ];
 
-// Textos fixos que arriben del nucli: [ca, es, fr, en]. En fr i en el nucli treballa en castellà i es busquen per la
-// columna es. El que no hi és (descripció de les sessions, nutrició, rutes, avisos i errors del perfil) surt en castellà.
-const NUCLI = [
-  ["Home", "Hombre", "Homme", "Male"],
-  ["Dona", "Mujer", "Femme", "Female"],
-  ["Carretera", "Carretera", "Route", "Road"],
-  ["Gravel (pistes i camins)", "Gravel (pistas y caminos)", "Gravel (pistes et chemins)", "Gravel (tracks and trails)"],
-  ["BTT (muntanya)", "BTT (montaña)", "VTT (montagne)", "MTB (mountain)"],
-  ["Barrejar (meves + programa)", "Mezclar (mías + programa)", "Mélanger (les miens + programme)", "Mix (mine + program)"],
-  ["Prioritzar les meves", "Priorizar las mías", "Priorité aux miens", "Prefer mine"],
-  ["Només les meves", "Solo las mías", "Seulement les miens", "Only mine"],
-  ["Millorar la forma física", "Mejorar la forma física", "Améliorer la condition physique", "Get fitter"],
-  ["Marxa de 90-120 km", "Marcha de 90-120 km", "Cyclosportive de 90-120 km", "Sportive of 90-120 km"],
-  ["Gran fons de 140-200 km", "Gran fondo de 140-200 km", "Gran fondo de 140-200 km", "Gran fondo of 140-200 km"],
-  ["Millorar pujant ports", "Mejorar subiendo puertos", "Progresser en montée de cols", "Climb better"],
-  ["Rendiment / competició", "Rendimiento / competición", "Performance / compétition", "Performance / racing"],
-  ["Perdre pes", "Perder peso", "Perdre du poids", "Lose weight"],
-  ["Marxa de BTT de 40-60 km", "Marcha de BTT de 40-60 km", "Randonnée VTT de 40-60 km", "MTB event of 40-60 km"],
-  ["Marxa llarga de BTT de 70-100 km", "Marcha larga de BTT de 70-100 km", "Longue randonnée VTT de 70-100 km", "Long MTB event of 70-100 km"],
-  ["Millorar la forma (córrer amb regularitat)", "Mejorar la forma (correr con regularidad)", "Améliorer la forme (courir régulièrement)", "Get fitter (run regularly)"],
-  ["Cursa de 5 km", "Carrera de 5 km", "Course de 5 km", "5 km race"],
-  ["Cursa de 10 km", "Carrera de 10 km", "Course de 10 km", "10 km race"],
-  ["Cursa de 15 km", "Carrera de 15 km", "Course de 15 km", "15 km race"],
-  ["Mitja marató (21 km; també curses de 20 km)", "Media maratón (21 km; también carreras de 20 km)", "Semi-marathon (21 km ; aussi les courses de 20 km)", "Half marathon (21 km; also 20 km races)"],
-  ["Marató (42 km)", "Maratón (42 km)", "Marathon (42 km)", "Marathon (42 km)"],
-  ["Trail curt (fins a 21 km)", "Trail corto (hasta 21 km)", "Trail court (jusqu'à 21 km)", "Short trail (up to 21 km)"],
-  ["Trail llarg (21-42 km)", "Trail largo (21-42 km)", "Trail long (21-42 km)", "Long trail (21-42 km)"],
-  ["Ultra trail (més de 42 km)", "Ultra trail (más de 42 km)", "Ultra-trail (plus de 42 km)", "Ultra trail (over 42 km)"],
-  ["Mitja marató (21,1 km)", "Media maratón (21,1 km)", "Semi-marathon (21,1 km)", "Half marathon (21.1 km)"],
-  ["Marató (42,2 km)", "Maratón (42,2 km)", "Marathon (42,2 km)", "Marathon (42.2 km)"],
-  ["Base aeròbica", "Base aeróbica", "Base aérobie", "Aerobic base"],
-  ["Construcció", "Construcción", "Développement", "Build"],
-  ["Específic", "Específico", "Spécifique", "Specific"],
-  ["Descàrrega", "Descarga", "Récupération", "Recovery week"],
-  ["Afinament", "Afinamiento", "Affûtage", "Taper"],
-  ["Recuperació activa", "Recuperación activa", "Récupération active", "Active recovery"],
-  ["Resistència aeròbica", "Resistencia aeróbica", "Endurance aérobie", "Aerobic endurance"],
-  ["Sortida llarga de fons", "Salida larga de fondo", "Sortie longue d'endurance", "Long endurance ride"],
-  ["Fons amb ports", "Fondo con puertos", "Endurance avec cols", "Endurance with climbs"],
-  ["Llindar (FTP)", "Umbral (FTP)", "Seuil (FTP)", "Threshold (FTP)"],
-  ["VO2 màx", "VO2 máx", "VO2 max", "VO2 max"],
-  ["Anaeròbic i esprints", "Anaeróbico y esprints", "Anaérobie et sprints", "Anaerobic and sprints"],
-  ["Força en pujada", "Fuerza en subida", "Force en montée", "Climbing strength"],
-  ["Repeticions en port", "Repeticiones en puerto", "Répétitions en col", "Climb repeats"],
-  ["Activació", "Activación", "Activation", "Activation"],
-  ["🏁 Dia de l'objectiu", "🏁 Día del objetivo", "🏁 Jour de l'objectif", "🏁 Goal day"],
-  ["Fons de BTT", "Fondo de BTT", "Endurance VTT", "MTB endurance"],
-  ["Tècnica de BTT", "Técnica de BTT", "Technique VTT", "MTB skills"],
-  ["Rampes explosives (BTT)", "Rampas explosivas (BTT)", "Rampes explosives (VTT)", "Explosive climbs (MTB)"],
-  ["Ritme de cursa BTT", "Ritmo de carrera BTT", "Allure de course VTT", "MTB race pace"],
-  ["Fons de gravel", "Fondo de gravel", "Endurance gravel", "Gravel endurance"],
-  ["Tempo per pista", "Tempo por pista", "Tempo sur piste", "Gravel tempo"],
-  ["Sweet spot per pista", "Sweet spot por pista", "Sweet spot sur piste", "Gravel sweet spot"],
-  ["Llindar en pujada de pista", "Umbral en subida de pista", "Seuil en montée sur piste", "Gravel threshold climb"],
-  ["Canvis de ritme de gravel", "Cambios de ritmo de gravel", "Changements de rythme en gravel", "Gravel pace changes"],
-  ["Força en pista", "Fuerza en pista", "Force sur piste", "Gravel strength"],
-  ["Força a casa", "Fuerza en casa", "Renforcement à la maison", "Strength at home"],
-  ["Força de manteniment", "Fuerza de mantenimiento", "Renforcement d'entretien", "Maintenance strength"],
-  ["Mobilitat i core", "Movilidad y core", "Mobilité et gainage", "Mobility and core"],
-  ["Força", "Fuerza", "Renforcement", "Strength"],
-  ["Mobilitat", "Movilidad", "Mobilité", "Mobility"],
-  ["Trot de recuperació", "Trote de recuperación", "Footing de récupération", "Recovery jog"],
-  ["Rodatge suau", "Rodaje suave", "Footing facile", "Easy run"],
-  ["Tirada llarga", "Tirada larga", "Sortie longue", "Long run"],
-  ["Tirada llarga amb ritme objectiu", "Tirada larga con ritmo objetivo", "Sortie longue à allure cible", "Long run at goal pace"],
-  ["Llindar (tempo)", "Umbral (tempo)", "Seuil (tempo)", "Threshold (tempo)"],
-  ["Intervals VO2 màx", "Intervalos VO2 máx", "Fractionné VO2 max", "VO2 max intervals"],
-  ["Sèries curtes (velocitat)", "Series cortas (velocidad)", "Fractionné court (vitesse)", "Short reps (speed)"],
-  ["Sèries en pujada", "Series en cuesta", "Fractionné en côte", "Hill reps"],
-  ["Test de 5 km", "Test de 5 km", "Test de 5 km", "5 km test"],
-  ["Caminar i córrer", "Caminar y correr", "Marche et course", "Walk and run"],
-  ["Pujades de trail", "Subidas de trail", "Montées de trail", "Trail climbs"],
-  ["Tirada llarga amb desnivell", "Tirada larga con desnivel", "Sortie longue avec dénivelé", "Long run with climbing"],
-  ["🏁 Cursa objectiu", "🏁 Carrera objetivo", "🏁 Course objectif", "🏁 Goal race"],
-  ["Xoriguer crea plans basats en les guies dels entrenadors i els adapta a la teva forma real a mesura que entrenes. Són una bona base per entrenar pel teu compte, però no substitueixen un entrenador professional, que et pot planificar i seguir de prop. Si fa temps que no fas esport, tens més de 40 anys o algun problema de salut, consulta el metge abans de començar.",
-   "Xoriguer crea planes basados en las guías de los entrenadores y los adapta a tu forma real a medida que entrenas. Son una buena base para entrenar por tu cuenta, pero no sustituyen a un entrenador profesional, que te puede planificar y seguir de cerca. Si hace tiempo que no haces deporte, tienes más de 40 años o algún problema de salud, consulta al médico antes de empezar.",
-   "Xoriguer crée des plans fondés sur les méthodes des entraîneurs et les adapte à ta forme réelle au fil de tes entraînements. C'est une bonne base pour t'entraîner seul, mais cela ne remplace pas un entraîneur professionnel, qui peut te planifier et te suivre de près. Si tu n'as pas fait de sport depuis longtemps, si tu as plus de 40 ans ou un problème de santé, consulte un médecin avant de commencer.",
-   "Xoriguer builds plans based on coaches' guidelines and adapts them to your real fitness as you train. They're a good base for training on your own, but they don't replace a professional coach, who can plan and follow you closely. If you haven't done sport for a while, are over 40 or have any health problem, see a doctor before you start."],
-  ["Encara no hi ha prou dades", "Aún no hay suficientes datos", "Pas encore assez de données", "Not enough data yet"],
-  ["Marca les sessions fetes o importa les teves activitats (Garmin, Strava...): amb 4 activitats de les darreres 3 setmanes el programa ja coneix la teva forma real.",
-   "Marca las sesiones hechas o importa tus actividades (Garmin, Strava...): con 4 actividades de las últimas 3 semanas el programa ya conoce tu forma real.",
-   "Marque les séances faites ou importe tes activités (Garmin, Strava...) : avec 4 activités des 3 dernières semaines, le programme connaît ta forme réelle.",
-   "Mark the sessions you've done or import your activities (Garmin, Strava...): with 4 activities from the last 3 weeks the program knows your real fitness."],
-  ["Fatiga molt alta", "Fatiga muy alta", "Fatigue très élevée", "Very high fatigue"],
-  ["Necessites descansar: fes 2-3 dies suaus o de descans abans de tornar a la qualitat.", "Necesitas descansar: haz 2-3 días suaves o de descanso antes de volver a la calidad.",
-   "Tu as besoin de repos : fais 2-3 jours faciles ou de repos avant de reprendre les séances de qualité.", "You need rest: do 2-3 easy or rest days before going back to quality sessions."],
-  ["Carregat: estàs entrenant", "Cargado: estás entrenando", "Chargé : tu t'entraînes", "Loaded: you're training"],
-  ["És la zona on es millora. Vigila el son i no afegeixis intensitat extra.", "Es la zona donde se mejora. Vigila el sueño y no añadas intensidad extra.",
-   "C'est la zone où l'on progresse. Surveille ton sommeil et n'ajoute pas d'intensité.", "This is where you improve. Watch your sleep and don't add extra intensity."],
-  ["Equilibrat", "Equilibrado", "Équilibré", "Balanced"],
-  ["Bon moment per a sessions de qualitat.", "Buen momento para sesiones de calidad.", "Bon moment pour des séances de qualité.", "A good time for quality sessions."],
-  ["Fresc", "Fresco", "Frais", "Fresh"],
-  ["Bon moment per a un test, una cursa o una sortida exigent.", "Buen momento para un test, una carrera o una salida exigente.",
-   "Bon moment pour un test, une course ou une sortie exigeante.", "A good time for a test, a race or a hard ride."],
-  ["Molt fresc: perds forma", "Muy fresco: pierdes forma", "Très frais : tu perds de la forme", "Very fresh: you're losing fitness"],
-  ["Fa dies que entrenes poc. Torna a l'activitat de mica en mica.", "Hace días que entrenas poco. Vuelve a la actividad poco a poco.",
-   "Tu t'entraînes peu depuis quelques jours. Reprends petit à petit.", "You haven't trained much for a few days. Ease back into it."],
-  ["🟢 Endavant: fes la sessió tal com està", "🟢 Adelante: haz la sesión tal como está", "🟢 C'est parti : fais la séance telle quelle", "🟢 Go ahead: do the session as planned"],
-  ["🟡 Compte: fes-la més suau", "🟡 Cuidado: hazla más suave", "🟡 Attention : fais-la plus facile", "🟡 Careful: make it easier"],
-  ["🔴 Avui toca recuperar", "🔴 Hoy toca recuperar", "🔴 Aujourd'hui, récupération", "🔴 Today is for recovery"],
-  ["has dormit molt malament", "has dormido muy mal", "tu as très mal dormi", "you slept very badly"],
-  ["has dormit poc o malament", "has dormido poco o mal", "tu as peu ou mal dormi", "you slept little or badly"],
-  ["cames molt carregades o amb dolor", "piernas muy cargadas o con dolor", "jambes très lourdes ou douloureuses", "legs very heavy or sore"],
-  ["cames cansades", "piernas cansadas", "jambes fatiguées", "tired legs"],
-];
-// Textos del nucli amb xifres: [patró en castellà, fr, en] ($1, $2… són les xifres).
-const NUCLI_PATRONS = [
-  [/^pulsaciones en reposo (\d+) ppm por encima de lo normal \((\d+)\)$/, "fréquence au repos $1 bpm au-dessus de la normale ($2)", "resting heart rate $1 bpm above normal ($2)"],
-  [/^pulsaciones en reposo algo altas \(\+(\d+) ppm\)$/, "fréquence au repos un peu élevée (+$1 bpm)", "resting heart rate a bit high (+$1 bpm)"],
-];
 
 function idiomaDelSistema() {
   const l = (navigator.language || "").toLowerCase().slice(0, 2);
@@ -256,24 +144,17 @@ const ls = {
 };
 const IDIOMA = (() => { const v = ls.get("xap.idioma", null); return IDIOMES.includes(v) ? v : idiomaDelSistema(); })();
 const COL = IDIOMES.indexOf(IDIOMA);
-const IDIOMA_NUCLI = IDIOMA === "ca" ? "ca" : "es";           // el nucli només sap català i castellà
+const IDIOMA_NUCLI = IDIOMA;                                  // el nucli sap els 4 idiomes
 const LOCALE = { ca: "ca-ES", es: "es-ES", fr: "fr-FR", en: "en-GB" }[IDIOMA];
 const _TEXTOS = new Map(TEXTOS.map((f) => [f[0], f]));
-const _NUCLI = new Map(NUCLI.map((f) => [f[IDIOMES.indexOf(IDIOMA_NUCLI)], f]));
 function t(text, ...args) {
   const f = _TEXTOS.get(text);
   let s = (f && f[COL]) || text;
   args.forEach((a, i) => { s = s.replace(`{${i}}`, a); });
   return s;
 }
-/** Text que ve del nucli (ja en ca o es): en fr i en es tradueix si és un dels fixos; si no, es deixa com ve. */
-function tn(text) {
-  if (IDIOMA === IDIOMA_NUCLI || !text) return text ?? "";
-  const f = _NUCLI.get(text);
-  if (f) return f[COL];
-  for (const [re, fr, en] of NUCLI_PATRONS) if (re.test(text)) return text.replace(re, IDIOMA === "fr" ? fr : en);
-  return text;
-}
+/** Text que ve del nucli: ja arriba en l'idioma de l'app. */
+function tn(text) { return text ?? ""; }
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const $ = (sel) => document.querySelector(sel);
 
@@ -710,7 +591,7 @@ function pintarMes() {
     <div class="targeta"><h3>🌐 ${t("Idioma")}</h3>
       <div class="segment" style="margin-top:10px;flex-wrap:wrap">${IDIOMES.map((k) =>
         `<button type="button" data-idioma="${k}" class="${IDIOMA === k ? "sel" : ""}" style="flex:1 1 40%">${NOMS_IDIOMA[k]}</button>`).join("")}</div>
-      <p class="suau">${t("Canviar l'idioma reinicia l'app.")}${IDIOMA !== IDIOMA_NUCLI ? " " + t("Els textos del pla (sessions, consells) surten en castellà.") : ""}</p></div>
+      <p class="suau">${t("Canviar l'idioma reinicia l'app.")}</p></div>
     <div class="targeta"><h3>ℹ ${t("Sobre l'app")}</h3>
       <p class="suau">${t("Versió de l'app")}: ${VERSIO_APP}<br>${t("Nucli de Xoriguer")}: ${esc(i.versio_nucli || "–")}<br>
       ${t("Mode")}: ${t("Independent (sense el programa de l'ordinador)")}</p>
