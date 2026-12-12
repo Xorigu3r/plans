@@ -269,7 +269,7 @@ function targetaSessio(s, destacada = false) {
     ruta = `<div class="bloc"><h4>${t("Ruta")}</h4><p><b>${esc(r.nom)}</b></p>
       <p class="suau">${r.km ? esc(r.km) + " km" : ""}${r.desnivell ? " · " + esc(r.desnivell) + " m+" : ""}${r.perfil ? " · " + esc(r.perfil) : ""}</p>
       ${r.port ? `<p class="suau">⛰ ${esc(r.port)}</p>` : ""}${r.notes ? `<p class="suau">${esc(r.notes)}</p>` : ""}
-      ${r.maps ? `<div class="botons"><a class="boto" href="${esc(r.maps)}" target="_blank" rel="noopener">🗺 ${t("Obrir a Google Maps")}</a></div>` : ""}</div>`;
+      ${/^https:\/\//i.test(r.maps || "") ? `<div class="botons"><a class="boto" href="${esc(r.maps)}" target="_blank" rel="noopener">🗺 ${t("Obrir a Google Maps")}</a></div>` : ""}</div>`;
   }
   const potRegistrar = s.data <= avui();
   return `<div class="targeta${destacada ? " destacada" : ""}">
@@ -404,8 +404,8 @@ function obrirRegistre(s) {
   modal(`<button class="tancar" data-tancar>×</button><h2>${esc(tn(s.nom))}</h2><p class="suau">${esc(dataLlarga(s.data))} · ${esc(s.durada)}</p>
     <form id="f-reg">
       <label>${t("Minuts")}</label><input name="minuts" type="number" inputmode="numeric" min="1" max="1440" value="${minuts}" required>
-      <label>${t("Esforç (1-10)")}: <b id="rpe-v">${rpe}</b></label>
-      <input name="rpe" type="range" min="1" max="10" value="${rpe}">
+      <label>${t("Esforç (1-10)")}: <b id="rpe-v">${esc(rpe)}</b></label>
+      <input name="rpe" type="range" min="1" max="10" value="${esc(rpe)}">
       <div class="extrems"><span>1 · ${t("suau")}</span><span>10 · ${t("a tope")}</span></div>
       <label>${t("Notes")}</label><textarea name="notes">${esc(f ? f.notes : "")}</textarea>
       <div class="botons"><button class="boto principal" type="submit">${t("Desar")}</button>
